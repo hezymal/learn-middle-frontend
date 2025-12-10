@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: learn-middle-frontend-gitlab-deployment
+spec:
+    selector:
+        matchLabels:
+            app: learn-middle-frontend-gitlab
+    replicas: 1
+    template:
+        metadata:
+            labels:
+                app: learn-middle-frontend-gitlab
+        spec:
+            containers:
+                - name: learn-middle-frontend-gitlab
+                  image: gitlab/gitlab-ce:18.4.5-ce.0
+                  ports:
+                      - containerPort: 443
+                  imagePullPolicy: IfNotPresent
